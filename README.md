@@ -10,6 +10,8 @@ Unreal Engine 5.6 C++ open-world city project focused on a grounded exploration 
 - Runtime day/night lighting cycle
 - Minimal HUD and keyboard controls
 - Claude implementation brief and art direction guide
+- Original SVG project logo
+- GeoJSON-to-local-meters preparation script and geospatial data workflow
 
 ## Controls
 - W/A/S/D: walk or drive
