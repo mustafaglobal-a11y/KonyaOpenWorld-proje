@@ -11,4 +11,7 @@ class KONYAOPENWORLD_API AKonyaOpenWorldGameMode : public AGameModeBase
 
 public:
     AKonyaOpenWorldGameMode();
+
+protected:
+    virtual void BeginPlay() override;
 };
