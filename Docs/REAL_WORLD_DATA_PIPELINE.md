@@ -1,32 +1,24 @@
-# Real-World Data Pipeline
+# Real-world city data pipeline
 
-## Data categories
-- Roads and paths
-- Building footprints and heights (where available)
-- Terrain elevation
-- Land use and vegetation
-- Water features
-- Administrative boundaries
-- Landmark reference photography and models
+## Current state
+The current procedural environment is synthetic gameplay blockout geometry. It is not a surveyed or 1:1 recreation of Konya, and its roads and named landmark zones must not be treated as real-world coordinates.
 
-## Candidate sources
-- OpenStreetMap: roads, paths, building footprints and selected tags. Follow ODbL attribution/share-alike obligations.
-- Copernicus DEM or other appropriately licensed elevation datasets: terrain.
-- Official municipal or national open-data portals: preferred where terms permit.
-- Original photography and commissioned/created 3D assets: landmark visual fidelity.
+## Suggested source workflow
+1. Obtain road, building-footprint, park, and water geometry for the intended Konya study area from OpenStreetMap or another source whose terms permit the intended use.
+2. Preserve the original export, source URL, acquisition date, attribution, and applicable license.
+3. Convert a GeoJSON FeatureCollection to local-meter coordinates with:
+   ```bash
+   python Scripts/prepare_osm_geojson.py konya-export.geojson Content/Data/konya-local.json --origin-lon LONGITUDE --origin-lat LATITUDE
+   ```
+4. Use a UE editor importer to read the normalized JSON, create splines for roads, footprints for buildings, and data layers for districts. Validate imported geometry against the source before treating it as accurate.
+5. Replace placeholder landmark zones with separately sourced, measured assets. Record author, source, license, modifications, and attribution for each asset.
 
-## Required metadata per dataset
-`source_name`, `source_url`, `retrieved_at`, `licence`, `attribution_text`, `coverage`, `coordinate_reference_system`, `processing_steps`.
+## Coordinate notes
+The helper uses a local tangent-plane approximation suitable for a limited city-sized area. For large regions, use a proper projected CRS and GIS toolchain. Keep one documented origin for every export and never mix origins silently.
 
-## Pipeline stages
-1. Acquire a bounded region.
-2. Validate source licence and coverage.
-3. Normalize coordinate reference system.
-4. Repair geometry and remove invalid records.
-5. Split into spatial tiles.
-6. Generate terrain/road/building representations.
-7. Import to Unreal.
-8. Compare against trusted reference maps and imagery.
-
-## Restrictions
-Do not scrape or redistribute proprietary satellite imagery, commercial map tiles, or protected 3D assets without permission. A visually plausible model is not proof of exactness.
+## Asset quality
+- Road centerlines and building footprints are source data, not finished meshes.
+- Add sidewalks, curbs, facades, roof detail, signs, street furniture, vegetation, and collision as separate UE assets.
+- Use Nanite, LODs, and HLODs selectively; profile on target hardware.
+- Keep high-resolution source textures and scanned assets outside Git if repository size becomes a concern; use Git LFS only when configured.
+- Do not scrape or redistribute imagery or 3D models without permission.
