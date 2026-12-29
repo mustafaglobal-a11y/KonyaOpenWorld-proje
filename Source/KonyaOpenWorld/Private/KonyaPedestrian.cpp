@@ -25,6 +25,10 @@ AKonyaPedestrian::AKonyaPedestrian()
     Head->SetRelativeScale3D(FVector(0.30f));
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cube(TEXT("/Engine/BasicShapes/Cube.Cube"));
     if (Cube.Succeeded()) { Body->SetStaticMesh(Cube.Object); Head->SetStaticMesh(Cube.Object); }
+}
+void AKonyaPedestrian::BeginPlay()
+{
+    Super::BeginPlay();
     ChooseTarget();
 }
 void AKonyaPedestrian::ChooseTarget()
