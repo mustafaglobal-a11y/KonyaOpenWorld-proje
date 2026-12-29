@@ -50,7 +50,7 @@ void AKonyaVehiclePawn::Drive(float Value)
 void AKonyaVehiclePawn::Steer(float Value)
 {
     if (FMath::IsNearlyZero(Value)) return;
-    const float SpeedFactor = FMath::Clamp(Movement->Velocity.Size() / 900.0f, 0.2f, 1.0f);
+    const float SpeedFactor = FMath::Clamp(GetVelocity().Size() / 900.0f, 0.2f, 1.0f);
     AddActorLocalRotation(FRotator(0.0f, Value * 68.0f * GetWorld()->GetDeltaSeconds() * SpeedFactor, 0.0f));
 }
 void AKonyaVehiclePawn::ExitVehicle()
