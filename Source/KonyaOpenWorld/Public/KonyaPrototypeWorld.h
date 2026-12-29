@@ -2,8 +2,10 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "KonyaPrototypeWorld.generated.h"
+class UDirectionalLightComponent;
 class UInstancedStaticMeshComponent;
 class USceneComponent;
+class USkyLightComponent;
 /** Generic runtime city blockout; not surveyed Konya geometry. */
 UCLASS()
 class KONYAOPENWORLD_API AKonyaPrototypeWorld : public AActor
@@ -15,6 +17,8 @@ protected:
     virtual void OnConstruction(const FTransform& Transform) override;
 private:
     UPROPERTY(VisibleAnywhere, Category="World") TObjectPtr<USceneComponent> SceneRoot;
+    UPROPERTY(VisibleAnywhere, Category="World") TObjectPtr<UDirectionalLightComponent> SunLight;
+    UPROPERTY(VisibleAnywhere, Category="World") TObjectPtr<USkyLightComponent> SkyLight;
     UPROPERTY(VisibleAnywhere, Category="World") TObjectPtr<UInstancedStaticMeshComponent> Ground;
     UPROPERTY(VisibleAnywhere, Category="World") TObjectPtr<UInstancedStaticMeshComponent> Roads;
     UPROPERTY(VisibleAnywhere, Category="World") TObjectPtr<UInstancedStaticMeshComponent> Buildings;
