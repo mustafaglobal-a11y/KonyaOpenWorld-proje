@@ -1,0 +1,22 @@
+# Unreal Engine generated files
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+*.sln
+*.suo
+*.user
+*.VC.db
+*.VC.VC.opendb
+
+# Large source datasets and exports should be managed outside Git
+Data/Raw/
+Data/Exports/
+*.tif
+*.tiff
+*.las
+*.laz
+*.fbx
+*.uasset
+*.umap
