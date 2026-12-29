@@ -4,6 +4,7 @@
 #include "KonyaPlayerCharacter.generated.h"
 class UCameraComponent;
 class USpringArmComponent;
+class UStaticMeshComponent;
 UCLASS()
 class KONYAOPENWORLD_API AKonyaPlayerCharacter : public ACharacter
 {
@@ -13,10 +14,10 @@ public:
 protected:
     virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 private:
-    UPROPERTY(VisibleAnywhere, Category="Camera")
-    TObjectPtr<USpringArmComponent> CameraBoom;
-    UPROPERTY(VisibleAnywhere, Category="Camera")
-    TObjectPtr<UCameraComponent> FollowCamera;
+    UPROPERTY(VisibleAnywhere, Category="Camera") TObjectPtr<USpringArmComponent> CameraBoom;
+    UPROPERTY(VisibleAnywhere, Category="Camera") TObjectPtr<UCameraComponent> FollowCamera;
+    UPROPERTY(VisibleAnywhere, Category="Prototype") TObjectPtr<UStaticMeshComponent> BodyBlockout;
+    UPROPERTY(VisibleAnywhere, Category="Prototype") TObjectPtr<UStaticMeshComponent> HeadBlockout;
     void MoveForward(float Value);
     void MoveRight(float Value);
     void Turn(float Value);
