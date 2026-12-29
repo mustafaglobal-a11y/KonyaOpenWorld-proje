@@ -12,6 +12,9 @@ Unreal Engine 5.6 C++ open-world city project focused on a grounded exploration 
 - [Claude master implementation brief](Docs/CLAUDE_MASTER_TASK.md)
 - [Art direction guide](Docs/ART_DIRECTION.md)
 - [Character asset strategy](Docs/CHARACTER_ASSET_STRATEGY.md)
+- [Audio asset pipeline](Docs/AUDIO_ASSET_PIPELINE.md)
+- [Asset license register](Docs/ASSET_LICENSES.md)
+- [Production asset plan](Docs/PRODUCTION_ASSET_PLAN.md)
 - [Real-world geodata pipeline](Docs/REAL_WORLD_DATA_PIPELINE.md)
 - Original SVG project logo
 - GeoJSON-to-local-meters preparation script and geospatial data workflow
@@ -33,3 +36,7 @@ Unreal Engine 5.6 C++ open-world city project focused on a grounded exploration 
 The generated city is a gameplay blockout, not a surveyed or 1:1 recreation of Konya. Named Mevlana and Alaaddin zones are placeholders. The vehicle is an arcade pawn, not a complete Chaos Vehicles simulation. Pedestrians use simple wandering and do not yet have full traffic/navigation intelligence. No final 3D assets, scanned landmark meshes, licensed texture pack, audio suite, save/load, mission system, or packaged executable is included yet.
 
 This repository has not been compiled or run in this environment. Treat the source as an expanded implementation candidate until built and tested in Unreal Engine 5.6.
+
+
+## Prototype audio
+Generate original placeholder sound effects with `python Scripts/generate_prototype_audio.py`. See [audio pipeline](Docs/AUDIO_ASSET_PIPELINE.md).
