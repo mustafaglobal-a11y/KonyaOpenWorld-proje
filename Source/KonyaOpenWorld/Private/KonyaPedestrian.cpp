@@ -1,4 +1,5 @@
 #include "KonyaPedestrian.h"
+#include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Engine/StaticMesh.h"
@@ -38,6 +39,5 @@ void AKonyaPedestrian::Tick(float DeltaSeconds)
     Super::Tick(DeltaSeconds);
     RetargetTimer -= DeltaSeconds;
     if (RetargetTimer <= 0.0f || FVector::Dist2D(GetActorLocation(), WanderTarget) < 100.0f) ChooseTarget();
-    const FVector Direction = (WanderTarget - GetActorLocation()).GetSafeNormal2D();
-    AddMovementInput(Direction, 0.45f);
+    AddMovementInput((WanderTarget - GetActorLocation()).GetSafeNormal2D(), 0.45f);
 }
