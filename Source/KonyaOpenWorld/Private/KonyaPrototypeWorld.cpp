@@ -1,18 +1,34 @@
 #include "KonyaPrototypeWorld.h"
+#include "Components/DirectionalLightComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/SceneComponent.h"
+#include "Components/SkyLightComponent.h"
 #include "Engine/StaticMesh.h"
 #include "UObject/ConstructorHelpers.h"
+
 AKonyaPrototypeWorld::AKonyaPrototypeWorld()
 {
     PrimaryActorTick.bCanEverTick = false;
     SceneRoot = CreateDefaultSubobject<USceneComponent>(TEXT("SceneRoot"));
     SetRootComponent(SceneRoot);
+
+    SunLight = CreateDefaultSubobject<UDirectionalLightComponent>(TEXT("SunLight"));
+    SunLight->SetupAttachment(SceneRoot);
+    SunLight->SetRelativeRotation(FRotator(-48.0f, -35.0f, 0.0f));
+    SunLight->SetIntensity(8.0f);
+    SunLight->SetMobility(EComponentMobility::Movable);
+
+    SkyLight = CreateDefaultSubobject<USkyLightComponent>(TEXT("SkyLight"));
+    SkyLight->SetupAttachment(SceneRoot);
+    SkyLight->SetIntensity(1.0f);
+    SkyLight->SetMobility(EComponentMobility::Movable);
+
     Ground = CreateDefaultSubobject<UInstancedStaticMeshComponent>(TEXT("Ground")); Ground->SetupAttachment(SceneRoot);
     Roads = CreateDefaultSubobject<UInstancedStaticMeshComponent>(TEXT("Roads")); Roads->SetupAttachment(SceneRoot);
     Buildings = CreateDefaultSubobject<UInstancedStaticMeshComponent>(TEXT("Buildings")); Buildings->SetupAttachment(SceneRoot);
     Parks = CreateDefaultSubobject<UInstancedStaticMeshComponent>(TEXT("Parks")); Parks->SetupAttachment(SceneRoot);
     Plazas = CreateDefaultSubobject<UInstancedStaticMeshComponent>(TEXT("Plazas")); Plazas->SetupAttachment(SceneRoot);
+
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cube(TEXT("/Engine/BasicShapes/Cube.Cube"));
     if (Cube.Succeeded())
     {
