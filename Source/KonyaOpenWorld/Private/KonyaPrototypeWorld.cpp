@@ -14,7 +14,7 @@ AKonyaPrototypeWorld::AKonyaPrototypeWorld()
     SunLight = CreateDefaultSubobject<UDirectionalLightComponent>(TEXT("SunLight"));
     SunLight->SetupAttachment(SceneRoot);
     SunLight->SetRelativeRotation(FRotator(-48.0f, -35.0f, 0.0f));
-    SunLight->SetIntensity(8.0f);
+    SunLight->SetIntensity(100000.0f);
     SunLight->SetMobility(EComponentMobility::Movable);
     SkyLight = CreateDefaultSubobject<USkyLightComponent>(TEXT("SkyLight"));
     SkyLight->SetupAttachment(SceneRoot);
@@ -35,6 +35,7 @@ AKonyaPrototypeWorld::AKonyaPrototypeWorld()
     RoadDetails = MakeInstances(TEXT("RoadDetails"));
     TreeCanopies = MakeInstances(TEXT("TreeCanopies"));
     StreetProps = MakeInstances(TEXT("StreetProps"));
+    Windows->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cube(TEXT("/Engine/BasicShapes/Cube.Cube"));
     if (Cube.Succeeded())
     {
@@ -70,6 +71,12 @@ void AKonyaPrototypeWorld::BuildPrototypeCity()
         AddBox(RoadDetails,FVector(O+650,0,-18),FVector(130,32000,18));
         AddBox(RoadDetails,FVector(0,O-650,-18),FVector(32000,130,18));
         AddBox(RoadDetails,FVector(0,O+650,-18),FVector(32000,130,18));
+        for (int32 Mark=-30; Mark<=30; ++Mark)
+        {
+            const float Along=Mark*500.0f;
+            AddBox(RoadDetails,FVector(O,Along,-23),FVector(35,220,5));
+            AddBox(RoadDetails,FVector(Along,O,-23),FVector(220,35,5));
+        }
     }
     for (int32 X=-4; X<=4; ++X)
     for (int32 Y=-4; Y<=4; ++Y)
