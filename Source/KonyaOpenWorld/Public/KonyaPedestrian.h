@@ -9,6 +9,7 @@ class KONYAOPENWORLD_API AKonyaPedestrian : public ACharacter
     GENERATED_BODY()
 public:
     AKonyaPedestrian();
+    virtual void BeginPlay() override;
     virtual void Tick(float DeltaSeconds) override;
 private:
     FVector WanderTarget;
