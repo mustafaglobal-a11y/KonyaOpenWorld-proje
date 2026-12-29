@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">
+  <rect width="1200" height="360" rx="28" fill="#17221f"/>
+  <path d="M70 275V90h34v78l70-78h43l-78 87 84 98h-45l-74-86v86z" fill="#d9c49a"/>
+  <path d="M255 270V90h35v145h100v35z" fill="#d9c49a"/>
+  <path d="M425 270V90h35v180z" fill="#d9c49a"/>
+  <path d="M505 270V90h34l100 122V90h35v180h-33L540 146v124z" fill="#d9c49a"/>
+  <path d="M720 270V90h35v145h100v35z" fill="#d9c49a"/>
+  <path d="M895 270V90h35v180z" fill="#d9c49a"/>
+  <path d="M985 270V90h35v180z" fill="#d9c49a"/>
+  <path d="M1070 90h65v28h-65zM1070 152h65v28h-65zM1070 214h65v28h-65z" fill="#8eaa91"/>
+  <text x="72" y="325" font-family="Arial,sans-serif" font-size="25" letter-spacing="8" fill="#8eaa91">A CENTRAL ANATOLIAN OPEN WORLD</text>
+</svg>
