@@ -6,7 +6,7 @@ class UDirectionalLightComponent;
 class UInstancedStaticMeshComponent;
 class USceneComponent;
 class USkyLightComponent;
-/** Generic runtime city blockout; not surveyed Konya geometry. */
+/** Configurable procedural city blockout. Landmark areas are placeholders until surveyed data is imported. */
 UCLASS()
 class KONYAOPENWORLD_API AKonyaPrototypeWorld : public AActor
 {
@@ -22,8 +22,12 @@ private:
     UPROPERTY(VisibleAnywhere, Category="World") TObjectPtr<UInstancedStaticMeshComponent> Ground;
     UPROPERTY(VisibleAnywhere, Category="World") TObjectPtr<UInstancedStaticMeshComponent> Roads;
     UPROPERTY(VisibleAnywhere, Category="World") TObjectPtr<UInstancedStaticMeshComponent> Buildings;
+    UPROPERTY(VisibleAnywhere, Category="World") TObjectPtr<UInstancedStaticMeshComponent> Windows;
     UPROPERTY(VisibleAnywhere, Category="World") TObjectPtr<UInstancedStaticMeshComponent> Parks;
     UPROPERTY(VisibleAnywhere, Category="World") TObjectPtr<UInstancedStaticMeshComponent> Plazas;
+    UPROPERTY(VisibleAnywhere, Category="World") TObjectPtr<UInstancedStaticMeshComponent> RoadDetails;
+    UPROPERTY(VisibleAnywhere, Category="World") TObjectPtr<UInstancedStaticMeshComponent> TreeCanopies;
+    UPROPERTY(VisibleAnywhere, Category="World") TObjectPtr<UInstancedStaticMeshComponent> StreetProps;
     void AddBox(UInstancedStaticMeshComponent* Component, const FVector& Location, const FVector& Size);
     void BuildPrototypeCity();
 };
