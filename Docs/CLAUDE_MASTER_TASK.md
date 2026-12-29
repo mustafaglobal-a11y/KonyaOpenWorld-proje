@@ -22,10 +22,10 @@ Turn the current foundation into the most complete, coherent, buildable first pl
 6. Implement interaction prompts, a HUD, pause/settings, save/load, and a simple mission/waypoint framework.
 7. Improve procedural city generation: roads, intersections, sidewalks, blocks, building silhouettes, windows, streetlights, trees, parks, plazas, and landmark placeholder zones. Use instancing and configurable parameters.
 8. Add a real-world data import pipeline for OpenStreetMap/GeoJSON or other legally usable sources. Keep attribution and license notes. Do not silently bake unverified data into the world.
-9. Establish a clear asset pipeline for meshes, materials, textures, audio, and LODs. Prefer existing licensed packs for characters, vehicles, buildings, and props; do not spend the schedule recreating assets that already exist. Do not substitute a flat concept image for 3D game assets.
+9. Establish a clear asset pipeline for meshes, materials, textures, audio, and LODs. Prefer existing licensed packs for characters, vehicles, buildings, and props; do not spend the schedule recreating assets that already exist. Run Scripts/generate_prototype_audio.py and import its original WAV outputs, then wire ambience, vehicle idle, footsteps, and UI cues into the playable level with appropriate Sound Classes, attenuation, looping, and concurrency. Do not substitute a flat concept image for 3D game assets.
 10. Add automated validation where practical, packaging instructions, controls, performance guidance, and known limitations.
 11. Add a visually coherent UI/brand direction and original placeholder SVG artwork where useful.
-12. Update README and docs so a new developer can open, build, and run the project.
+12. Import and validate the original OBJ blockout meshes already in Content/Models (vehicle and apartment) where the editor supports them; create appropriate materials/collision and clearly label them as prototypes. Do not assume the meshes are production assets.\n13. Update README and docs so a new developer can open, build, and run the project.
 
 ## Technical expectations
 - Target Unreal Engine 5.6.
