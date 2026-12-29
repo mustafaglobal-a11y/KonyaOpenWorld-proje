@@ -1,12 +1,30 @@
 # KONYA OPEN WORLD
-Unreal Engine 5.6 C++ open-world project foundation for a staged recreation of Konya, Türkiye.
 
-Included:
-- Unreal project descriptor and game/editor targets
-- Third-person character, spring-arm camera and keyboard/mouse controls
-- Runtime-generated city greybox with roads, buildings, green pockets and plaza placeholders
-- Technical architecture, geographic data pipeline and development roadmap
+Unreal Engine 5.6 C++ open-world city project focused on a grounded exploration experience inspired by Konya, Türkiye.
 
-Controls: W/A/S/D move, mouse camera, Space jump.
+## Current source systems
+- Third-person player movement, camera, jump and vehicle interaction
+- Arcade-style drivable vehicle pawn with chase camera and enter/exit
+- Procedural city blockout with road grid, sidewalks, building massing, facade-window placeholders, parks, trees, street props and landmark target zones
+- Ambient pedestrian wandering
+- Runtime day/night lighting cycle
+- Minimal HUD and keyboard controls
+- Claude implementation brief and art direction guide
 
-Open `KonyaOpenWorld.uproject` with Unreal Engine 5.6 and allow the editor to generate project files and compile the module. The runtime city is generic greybox geometry, not a 1:1 Konya model. Source has not been compiled or packaged in this environment.
+## Controls
+- W/A/S/D: walk or drive
+- Mouse: third-person camera
+- Space: jump on foot
+- E: enter a nearby vehicle / exit the current vehicle
+
+## Open and build
+1. Install Unreal Engine 5.6 and the matching C++ build toolchain.
+2. Clone this repository.
+3. Open the KonyaOpenWorld.uproject file and allow Unreal to generate project files.
+4. Build the KonyaOpenWorldEditor target in Development Editor configuration.
+5. Open the project in Unreal Editor and run the default level.
+
+## Important limitations
+The generated city is a gameplay blockout, not a surveyed or 1:1 recreation of Konya. Named Mevlana and Alaaddin zones are placeholders. The vehicle is an arcade pawn, not a complete Chaos Vehicles simulation. Pedestrians use simple wandering and do not yet have full traffic/navigation intelligence. No final 3D assets, scanned landmark meshes, licensed texture pack, audio suite, save/load, mission system, or packaged executable is included yet.
+
+This repository has not been compiled or run in this environment. Treat the source as an expanded implementation candidate until built and tested in Unreal Engine 5.6.
