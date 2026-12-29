@@ -29,8 +29,8 @@ void AKonyaOpenWorldGameMode::BeginPlay()
             PC->Possess(Player);
     }
     const FVector VehicleSpawns[] = {
-        FVector(350,-1050,95), FVector(6500,800,95), FVector(-6200,-800,95),
-        FVector(9000,6100,95), FVector(-9000,6100,95), FVector(3000,-9000,95)
+        FVector(350,-1050,5), FVector(6500,800,5), FVector(-6200,-800,5),
+        FVector(9000,6100,5), FVector(-9000,6100,5), FVector(3000,-9000,5)
     };
     for (const FVector& Location : VehicleSpawns)
         World->SpawnActor<AKonyaVehiclePawn>(AKonyaVehiclePawn::StaticClass(), Location, FRotator(0, FMath::FRandRange(0,360), 0));
