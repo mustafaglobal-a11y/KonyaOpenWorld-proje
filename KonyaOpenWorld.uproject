@@ -2,6 +2,6 @@
   "FileVersion": 3,
   "EngineAssociation": "5.6",
   "Category": "Games",
-  "Description": "A staged open-world recreation of Konya, Türkiye.",
+  "Description": "An Unreal Engine 5.6 open-world exploration project inspired by Konya, Türkiye.",
   "Modules": [{"Name":"KonyaOpenWorld","Type":"Runtime","LoadingPhase":"Default"}]
 }
