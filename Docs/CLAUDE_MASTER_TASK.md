@@ -15,14 +15,14 @@ Turn the current foundation into the most complete, coherent, buildable first pl
 
 ## Required work
 1. Audit all existing C++ and project configuration for UE 5.6 compatibility.
-2. Complete a coherent third-person character controller and camera.
+2. Complete a coherent third-person character controller and camera. For human characters, DO NOT spend time modeling a custom cast from scratch: integrate existing, properly licensed, rigged character collections and animation libraries. Prioritize Epic's free City Sample Crowds pack for ambient pedestrians, and MetaHuman for a small number of close-up named characters where performance permits. Validate UE 5.6 compatibility, skeletons, materials, animation blueprints, LODs, and licensing before integration. If a pack cannot be downloaded in the coding environment, create the integration-ready folder structure, documented import steps, and adapter/retarget setup; never fabricate the asset files.
 3. Implement drivable vehicles with enter/exit, responsive steering, acceleration, braking/reverse, collision, and a chase camera. If a full Chaos Vehicles setup is not feasible, clearly separate the arcade prototype from a physically simulated vehicle implementation.
-4. Implement pedestrian/NPC movement with safe spawn placement and performance-aware population management.
+4. Implement pedestrian/NPC movement with safe spawn placement and performance-aware population management. Populate the city using the City Sample Crowds character assets rather than primitive human meshes. Reuse UE mannequin-compatible or MetaHuman-compatible skeletons and retarget locomotion, idle, turn, talk, and interaction animations. Use varied outfits/material instances and LOD/crowd budgets. Do not commit copyrighted third-party asset binaries unless the license explicitly permits redistribution.
 5. Implement a time-of-day system and lighting that can be tuned in-editor.
 6. Implement interaction prompts, a HUD, pause/settings, save/load, and a simple mission/waypoint framework.
 7. Improve procedural city generation: roads, intersections, sidewalks, blocks, building silhouettes, windows, streetlights, trees, parks, plazas, and landmark placeholder zones. Use instancing and configurable parameters.
 8. Add a real-world data import pipeline for OpenStreetMap/GeoJSON or other legally usable sources. Keep attribution and license notes. Do not silently bake unverified data into the world.
-9. Establish a clear asset pipeline for meshes, materials, textures, audio, and LODs. Do not substitute a flat concept image for 3D game assets.
+9. Establish a clear asset pipeline for meshes, materials, textures, audio, and LODs. Prefer existing licensed packs for characters, vehicles, buildings, and props; do not spend the schedule recreating assets that already exist. Do not substitute a flat concept image for 3D game assets.
 10. Add automated validation where practical, packaging instructions, controls, performance guidance, and known limitations.
 11. Add a visually coherent UI/brand direction and original placeholder SVG artwork where useful.
 12. Update README and docs so a new developer can open, build, and run the project.
