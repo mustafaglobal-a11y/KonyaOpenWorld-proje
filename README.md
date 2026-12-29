@@ -9,7 +9,9 @@ Unreal Engine 5.6 C++ open-world city project focused on a grounded exploration 
 - Ambient pedestrian wandering
 - Runtime day/night lighting cycle
 - Minimal HUD and keyboard controls
-- Claude implementation brief and art direction guide
+- [Claude master implementation brief](Docs/CLAUDE_MASTER_TASK.md)
+- [Art direction guide](Docs/ART_DIRECTION.md)
+- [Real-world geodata pipeline](Docs/REAL_WORLD_DATA_PIPELINE.md)
 - Original SVG project logo
 - GeoJSON-to-local-meters preparation script and geospatial data workflow
 
