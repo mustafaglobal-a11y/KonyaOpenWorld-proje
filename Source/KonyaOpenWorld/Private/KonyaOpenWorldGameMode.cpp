@@ -22,6 +22,8 @@ void AKonyaOpenWorldGameMode::BeginPlay()
     World->SpawnActor<AKonyaDayNightCycle>(AKonyaDayNightCycle::StaticClass(), FVector(0,0,2500), FRotator::ZeroRotator);
     if (APlayerController* PC = World->GetFirstPlayerController())
     {
+        PC->bShowMouseCursor = false;
+        PC->SetInputMode(FInputModeGameOnly());
         FActorSpawnParameters Params;
         Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
         if (AKonyaPlayerCharacter* Player = World->SpawnActor<AKonyaPlayerCharacter>(
@@ -37,7 +39,7 @@ void AKonyaOpenWorldGameMode::BeginPlay()
     for (int32 I=0; I<24; ++I)
     {
         const float X=FMath::FRandRange(-12500.0f,12500.0f);
-        const float Y=(I%2==0 ? 820.0f : -820.0f)+FMath::FRandRange(-90.0f,90.0f);
+        const float Y=(I%2==0 ? 650.0f : -650.0f)+FMath::FRandRange(-90.0f,90.0f);
         FActorSpawnParameters Params;
         Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
         World->SpawnActor<AKonyaPedestrian>(AKonyaPedestrian::StaticClass(), FVector(X,Y,115.0f), FRotator(0,FMath::FRandRange(0,360),0), Params);
